@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_credit_control" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.credit.control</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='invoicing_settings']" position="after">
+                <block title="Credit Control" id="credit_control_settings">
+                    <setting id="credit_blocking" company_dependent="1"
+                             string="Credit Blocking"
+                             help="Turn credit-limit warnings into blocks. Requires Sales Credit Limit (above)."
+                             invisible="not account_use_credit_limit">
+                        <div class="content-group mt-2">
+                            <div><field name="credit_block_sale"/> <label for="credit_block_sale" class="o_light_label"/></div>
+                            <div><field name="credit_block_delivery"/> <label for="credit_block_delivery" class="o_light_label"/></div>
+                            <div><field name="credit_block_invoice"/> <label for="credit_block_invoice" class="o_light_label"/></div>
+                            <div><field name="credit_allow_prepaid"/> <label for="credit_allow_prepaid" class="o_light_label"/></div>
+                            <div><field name="credit_include_draft_invoices"/> <label for="credit_include_draft_invoices" class="o_light_label"/></div>
+                            <div class="row mt-2">
+                                <label for="credit_overdue_hold_days" class="col-lg-5 o_light_label"/>
+                                <field name="credit_overdue_hold_days" class="oe_inline"/>
+                            </div>
+                            <div class="row">
+                                <label for="credit_warning_threshold" class="col-lg-5 o_light_label"/>
+                                <field name="credit_warning_threshold" class="oe_inline"/>
+                            </div>
+                            <div class="mt-2">
+                                <button name="%(octaverse_credit_control.action_credit_category)d" type="action"
+                                        string="Credit Categories" icon="oi-arrow-right" class="btn-link"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="credit_digest" company_dependent="1"
+                             help="Email Credit Managers a daily list of customers that need attention."
+                             invisible="not account_use_credit_limit">
+                        <field name="credit_digest_enabled"/>
+                    </setting>
+                    <setting id="late_interest" company_dependent="1" string="Late-Payment Interest"
+                             help="Charge interest on overdue invoices through scheduled or manual runs.">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="interest_policy_id" class="col-lg-5 o_light_label"/>
+                                <field name="interest_policy_id" options="{'no_create': True}"/>
+                            </div>
+                            <div class="row">
+                                <label for="interest_max_annual_rate" class="col-lg-5 o_light_label"/>
+                                <field name="interest_max_annual_rate" class="oe_inline"/>
+                            </div>
+                            <div class="mt-2">
+                                <button name="%(octaverse_credit_control.action_interest_policy)d" type="action"
+                                        string="Interest Policies" icon="oi-arrow-right" class="btn-link"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="surcharges" company_dependent="1"
+                             help="Add a surcharge when the customer pays with selected payment methods.">
+                        <field name="surcharge_enabled"/>
+                        <div class="content-group mt-2" invisible="not surcharge_enabled">
+                            <div class="row">
+                                <label for="surcharge_max_percent" class="col-lg-5 o_light_label"/>
+                                <field name="surcharge_max_percent" class="oe_inline"/>
+                            </div>
+                            <div class="row">
+                                <label for="surcharge_refund_policy" class="col-lg-5 o_light_label"/>
+                                <field name="surcharge_refund_policy"/>
+                            </div>
+                            <div class="mt-2">
+                                <button name="%(octaverse_credit_control.action_surcharge_rule)d" type="action"
+                                        string="Surcharge Rules" icon="oi-arrow-right" class="btn-link"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

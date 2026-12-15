@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_credit_block_wizard_form" model="ir.ui.view">
+        <field name="name">account.credit.block.wizard.form</field>
+        <field name="model">account.credit.block.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-danger" role="alert">
+                    <field name="message" nolabel="1"/>
+                </div>
+                <div class="alert alert-info" role="status" invisible="not pending_override_id">
+                    An override is already pending: <field name="pending_override_id" nolabel="1" readonly="1"/>
+                </div>
+                <group>
+                    <group>
+                        <field name="partner_id"/>
+                        <field name="action"/>
+                        <field name="oldest_overdue_move_id" invisible="not oldest_overdue_move_id"/>
+                    </group>
+                    <group>
+                        <field name="credit_limit"/>
+                        <field name="exposure"/>
+                        <field name="amount"/>
+                        <field name="total"/>
+                        <field name="overdue_amount" invisible="not overdue_amount"/>
+                    </group>
+                </group>
+                <field name="note" placeholder="Why should this go through? (required for a request)"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="is_credit_manager" invisible="1"/>
+                <footer>
+                    <button name="action_approve_and_continue" type="object" string="Approve &amp; Continue"
+                            class="btn-primary" invisible="not is_credit_manager"/>
+                    <button name="action_request_override" type="object" string="Request Override"
+                            class="btn-primary" invisible="is_credit_manager or pending_override_id"/>
+                    <button name="action_open_partner" type="object" string="Open Customer"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

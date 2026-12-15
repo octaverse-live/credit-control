@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_credit_category_list" model="ir.ui.view">
+        <field name="name">account.credit.category.list</field>
+        <field name="model">account.credit.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="credit_limit"/>
+                <field name="override_policy"/>
+                <field name="interest_policy_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_credit_category_form" model="ir.ui.view">
+        <field name="name">account.credit.category.form</field>
+        <field name="model">account.credit.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Trusted"/></h1>
+                    </div>
+                    <group>
+                        <group string="Limit">
+                            <field name="credit_limit"/>
+                            <field name="interest_policy_id"/>
+                            <field name="partner_count"/>
+                        </group>
+                        <group string="Blocking">
+                            <field name="override_policy"/>
+                            <field name="credit_block_sale" invisible="not override_policy"/>
+                            <field name="credit_block_delivery" invisible="not override_policy"/>
+                            <field name="credit_block_invoice" invisible="not override_policy"/>
+                            <field name="credit_overdue_hold_days" invisible="not override_policy"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_credit_category" model="ir.actions.act_window">
+        <field name="name">Credit Categories</field>
+        <field name="res_model">account.credit.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

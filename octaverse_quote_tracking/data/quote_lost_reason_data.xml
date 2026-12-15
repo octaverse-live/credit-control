@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="lost_reason_price" model="sale.quote.lost.reason"><field name="name">Price too high</field><field name="sequence">1</field></record>
+        <record id="lost_reason_competitor" model="sale.quote.lost.reason"><field name="name">Chose a competitor</field><field name="sequence">2</field><field name="note_required" eval="True"/></record>
+        <record id="lost_reason_lead_time" model="sale.quote.lost.reason"><field name="name">Delivery too late</field><field name="sequence">3</field></record>
+        <record id="lost_reason_budget" model="sale.quote.lost.reason"><field name="name">Budget cut or project on hold</field><field name="sequence">4</field></record>
+        <record id="lost_reason_no_answer" model="sale.quote.lost.reason"><field name="name">No answer from customer</field><field name="sequence">5</field></record>
+        <record id="lost_reason_spec" model="sale.quote.lost.reason"><field name="name">Requirements changed</field><field name="sequence">6</field></record>
+        <record id="lost_reason_expired" model="sale.quote.lost.reason"><field name="name">Expired</field><field name="sequence">7</field></record>
+        <record id="lost_reason_duplicate" model="sale.quote.lost.reason"><field name="name">Duplicate or created by mistake</field><field name="sequence">99</field><field name="exclude_from_metrics" eval="True"/></record>
+    </data>
+</odoo>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_credit_manager" model="res.groups">
+        <field name="name">Credit Manager</field>
+        <field name="comment">Approves credit overrides, manages holds, interest and surcharges.</field>
+        <field name="implied_ids" eval="[Command.link(ref('account.group_account_invoice'))]"/>
+        <field name="implied_by_ids" eval="[Command.link(ref('account.group_account_manager'))]"/>
+    </record>
+
+</odoo>

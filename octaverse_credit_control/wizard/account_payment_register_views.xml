@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_payment_register_form_credit_control" model="ir.ui.view">
+        <field name="name">account.payment.register.form.credit.control</field>
+        <field name="model">account.payment.register</field>
+        <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="before">
+                <div class="alert alert-warning" role="alert" invisible="not surcharge_missing">
+                    This payment method carries a surcharge of
+                    <field name="surcharge_amount" class="oe_inline" readonly="1"/>
+                    that the invoice does not include.
+                    <div><field name="create_surcharge_invoice"/> <label for="create_surcharge_invoice"/></div>
+                </div>
+                <field name="surcharge_missing" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

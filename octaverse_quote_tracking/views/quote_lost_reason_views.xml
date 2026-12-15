@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="quote_lost_reason_view_list" model="ir.ui.view">
+        <field name="name">sale.quote.lost.reason.list</field>
+        <field name="model">sale.quote.lost.reason</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="note_required"/>
+                <field name="exclude_from_metrics"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="active" widget="boolean_toggle" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_quote_lost_reason" model="ir.actions.act_window">
+        <field name="name">Quote Lost Reasons</field>
+        <field name="res_model">sale.quote.lost.reason</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+</odoo>

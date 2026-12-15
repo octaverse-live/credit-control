@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="quote_analysis_view_pivot" model="ir.ui.view">
+        <field name="name">sale.quote.analysis.pivot</field>
+        <field name="model">sale.quote.analysis</field>
+        <field name="arch" type="xml">
+            <pivot string="Quote Conversion" sample="1">
+                <field name="user_id" type="row"/>
+                <field name="nbr" type="measure"/>
+                <field name="win_rate" type="measure"/>
+                <field name="direct_share" type="measure"/>
+                <field name="days_to_convert" type="measure"/>
+                <field name="amount_won" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="quote_analysis_view_graph" model="ir.ui.view">
+        <field name="name">sale.quote.analysis.graph</field>
+        <field name="model">sale.quote.analysis</field>
+        <field name="arch" type="xml">
+            <graph string="Quote Conversion" type="bar" stacked="1" sample="1">
+                <field name="quote_date" interval="month"/>
+                <field name="quote_outcome"/>
+                <field name="nbr" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="quote_analysis_view_list" model="ir.ui.view">
+        <field name="name">sale.quote.analysis.list</field>
+        <field name="model">sale.quote.analysis</field>
+        <field name="arch" type="xml">
+            <list string="Quote Conversion" create="0" edit="0" delete="0" action="action_open_order" type="object">
+                <field name="name"/>
+                <field name="quote_date"/>
+                <field name="partner_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="order_path" widget="badge" optional="show"/>
+                <field name="quote_outcome" widget="badge" decoration-success="quote_outcome == 'won'"
+                       decoration-danger="quote_outcome == 'lost'" decoration-warning="quote_outcome == 'expired'"/>
+                <field name="lost_reason_id" optional="show"/>
+                <field name="days_to_convert" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount" sum="Total"/>
+            </list>
+        </field>
+    </record>
+    <record id="quote_analysis_view_search" model="ir.ui.view">
+        <field name="name">sale.quote.analysis.search</field>
+        <field name="model">sale.quote.analysis</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="team_id"/>
+                <field name="lost_reason_id"/>
+                <filter name="my" string="My Quotations" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="sent" string="Sent to Customer" domain="[('was_sent', '=', True)]"/>
+                <filter name="won" string="Won" domain="[('quote_outcome', '=', 'won')]"/>
+                <filter name="lost" string="Lost or Expired" domain="[('quote_outcome', 'in', ('lost', 'expired'))]"/>
+                <filter name="open" string="Open" domain="[('quote_outcome', '=', 'open')]"/>
+                <separator/>
+                <filter name="quote_date" string="Quotation Date" date="quote_date"/>
+                <filter name="last_365" string="Last 12 Months"
+                        domain="[('quote_date', '&gt;=', (context_today() - relativedelta(months=12)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="g_user" string="Salesperson" context="{'group_by': 'user_id'}"/>
+                    <filter name="g_team" string="Sales Team" context="{'group_by': 'team_id'}"/>
+                    <filter name="g_customer" string="Customer" context="{'group_by': 'commercial_partner_id'}"/>
+                    <filter name="g_outcome" string="Outcome" context="{'group_by': 'quote_outcome'}"/>
+                    <filter name="g_path" string="Order Path" context="{'group_by': 'order_path'}"/>
+                    <filter name="g_reason" string="Lost Reason" context="{'group_by': 'lost_reason_id'}"/>
+                    <filter name="g_month" string="Quotation Month" context="{'group_by': 'quote_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="quote_analysis_view_pivot_lost" model="ir.ui.view">
+        <field name="name">sale.quote.analysis.pivot.lost</field>
+        <field name="model">sale.quote.analysis</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <pivot string="Lost Quotations" sample="1">
+                <field name="lost_reason_id" type="row"/>
+                <field name="nbr" type="measure"/>
+                <field name="amount_lost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_quote_lost_analysis" model="ir.actions.act_window">
+        <field name="name">Lost Quotations</field>
+        <field name="res_model">sale.quote.analysis</field>
+        <field name="path">lost-quotations</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'pivot', 'view_id': ref('quote_analysis_view_pivot_lost')})]"/>
+        <field name="context">{'search_default_last_365': 1, 'search_default_lost': 1}</field>
+    </record>
+
+    <record id="action_quote_analysis" model="ir.actions.act_window">
+        <field name="name">Quote Conversion</field>
+        <field name="res_model">sale.quote.analysis</field>
+        <field name="path">quote-conversion</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'search_default_last_365': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No quotations yet</p>
+            <p>Win rate, lost reasons, days to convert and the share of orders that were never quoted.</p>
+        </field>
+    </record>
+</odoo>

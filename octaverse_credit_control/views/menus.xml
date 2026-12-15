@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_credit_control" name="Credit Control" parent="account.menu_finance_receivables"
+              sequence="90" groups="account.group_account_invoice"/>
+    <menuitem id="menu_credit_status" name="Credit Review" parent="menu_credit_control"
+              action="action_credit_status" sequence="10"/>
+    <menuitem id="menu_credit_override" name="Overrides" parent="menu_credit_control"
+              action="action_credit_override" sequence="20"/>
+    <menuitem id="menu_interest_run" name="Charge Late Interest" parent="menu_credit_control"
+              action="action_interest_run" sequence="30"
+              groups="octaverse_credit_control.group_credit_manager"/>
+    <menuitem id="menu_interest_line" name="Interest Charges" parent="menu_credit_control"
+              action="action_interest_line" sequence="40"/>
+
+    <menuitem id="menu_credit_config" name="Credit Control" parent="account.menu_finance_configuration"
+              sequence="45" groups="octaverse_credit_control.group_credit_manager"/>
+    <menuitem id="menu_credit_category" name="Credit Categories" parent="menu_credit_config"
+              action="action_credit_category" sequence="10"/>
+    <menuitem id="menu_interest_policy" name="Interest Policies" parent="menu_credit_config"
+              action="action_interest_policy" sequence="20"/>
+    <menuitem id="menu_surcharge_rule" name="Surcharge Rules" parent="menu_credit_config"
+              action="action_surcharge_rule" sequence="30"/>
+</odoo>

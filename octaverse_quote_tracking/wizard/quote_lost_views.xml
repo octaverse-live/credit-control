@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="quote_lost_view_form" model="ir.ui.view">
+        <field name="name">sale.quote.lost.form</field>
+        <field name="model">sale.quote.lost</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="order_ids" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="reason_required" invisible="1"/>
+                <field name="note_required" invisible="1"/>
+                <group>
+                    <field name="amount_total" string="Untaxed Amount"/>
+                    <field name="lost_reason_id" required="reason_required" options="{'no_create': True, 'no_open': True}"
+                           widget="selection"/>
+                    <field name="lost_note" required="note_required" placeholder="e.g. lost to Acme on price, they quoted 8% less"/>
+                </group>
+                <footer>
+                    <button name="action_mark_lost" type="object" string="Mark as Lost" class="btn-primary"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_credit_control" model="ir.ui.view">
+        <field name="name">stock.picking.form.credit.control</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='button_validate'][contains(@class, 'oe_highlight')]" position="attributes">
+                <attribute name="context">{'credit_control_interactive': True}</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_validate'][contains(@class, 'btn-secondary')]" position="attributes">
+                <attribute name="context">{'credit_control_interactive': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

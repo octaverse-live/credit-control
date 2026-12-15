@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_property_form_credit_control" model="ir.ui.view">
+        <field name="name">res.partner.property.form.credit.control</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='credit_limits']" position="after">
+                <group string="Credit Control" name="credit_control"
+                       groups="account.group_account_invoice,account.group_account_readonly"
+                       invisible="not show_credit_limit">
+                    <field name="credit_category_id" options="{'no_create': True}"/>
+                    <field name="credit_effective_limit"/>
+                    <field name="credit_exposure"/>
+                    <field name="credit_available"/>
+                    <field name="credit_overdue_amount"/>
+                    <field name="credit_hold" groups="octaverse_credit_control.group_credit_manager"/>
+                    <field name="credit_hold_reason" invisible="not credit_hold"
+                           required="credit_hold" groups="octaverse_credit_control.group_credit_manager"/>
+                    <field name="credit_hold_date" invisible="not credit_hold"/>
+                    <field name="credit_company_currency_id" invisible="1"/>
+                    <button name="action_open_credit_overrides" type="object" string="Credit Overrides"
+                            class="btn-link" colspan="2"/>
+                </group>
+                <group string="Interest &amp; Surcharges" name="credit_interest"
+                       groups="account.group_account_invoice,account.group_account_readonly">
+                    <field name="interest_policy_id" options="{'no_create': True}"/>
+                    <field name="surcharge_exempt"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

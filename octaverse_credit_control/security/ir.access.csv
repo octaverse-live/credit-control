@@ -1,0 +1,26 @@
+id,name,model_id,group_id/id,operation,domain
+access_credit_category_user,credit.category.user,account.credit.category,base.group_user,r,
+access_credit_category_manager,credit.category.manager,account.credit.category,group_credit_manager,crud,
+rule_credit_category_company,Credit category multi-company,account.credit.category,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_credit_override_salesman,credit.override.salesman,account.credit.override,sales_team.group_sale_salesman,cru,
+access_credit_override_invoice,credit.override.invoice,account.credit.override,account.group_account_invoice,cru,
+access_credit_override_manager,credit.override.manager,account.credit.override,group_credit_manager,crud,
+rule_credit_override_company,Credit override multi-company,account.credit.override,,crud,"[('company_id', 'in', company_ids)]"
+access_credit_status_invoice,credit.status.invoice,account.credit.status,account.group_account_invoice,r,
+access_credit_status_salesman,credit.status.salesman,account.credit.status,sales_team.group_sale_salesman,r,
+access_credit_status_manager,credit.status.manager,account.credit.status,group_credit_manager,crud,
+rule_credit_status_company,Credit status multi-company,account.credit.status,,crud,"[('company_id', 'in', company_ids)]"
+access_interest_policy_invoice,interest.policy.invoice,account.interest.policy,account.group_account_invoice,r,
+access_interest_policy_manager,interest.policy.manager,account.interest.policy,group_credit_manager,crud,
+rule_interest_policy_company,Interest policy multi-company,account.interest.policy,,crud,"[('company_id', 'in', company_ids)]"
+access_interest_line_invoice,interest.line.invoice,account.interest.line,account.group_account_invoice,r,
+access_interest_line_manager,interest.line.manager,account.interest.line,group_credit_manager,crud,
+rule_interest_line_company,Interest line multi-company,account.interest.line,,crud,"[('company_id', 'in', company_ids)]"
+access_surcharge_rule_user,surcharge.rule.user,account.surcharge.rule,base.group_user,r,
+access_surcharge_rule_manager,surcharge.rule.manager,account.surcharge.rule,group_credit_manager,crud,
+rule_surcharge_rule_company,Surcharge rule multi-company,account.surcharge.rule,,crud,"[('company_id', 'in', company_ids)]"
+access_partner_credit_manager,res.partner.credit.manager,res.partner,group_credit_manager,ru,
+access_credit_block_wizard_user,credit.block.wizard.user,account.credit.block.wizard,base.group_user,cru,
+access_interest_run_manager,interest.run.manager,account.interest.run,group_credit_manager,crud,
+access_interest_run_line_manager,interest.run.line.manager,account.interest.run.line,group_credit_manager,crud,
+access_interest_waive_manager,interest.waive.manager,account.interest.waive,group_credit_manager,cru,

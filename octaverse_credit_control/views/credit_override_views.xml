@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_credit_override_list" model="ir.ui.view">
+        <field name="name">account.credit.override.list</field>
+        <field name="model">account.credit.override</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'requested'" decoration-muted="state in ('used', 'expired', 'rejected')">
+                <field name="name"/>
+                <field name="create_date" string="Requested On"/>
+                <field name="partner_id"/>
+                <field name="action"/>
+                <field name="document_ref"/>
+                <field name="amount"/>
+                <field name="exposure"/>
+                <field name="credit_limit"/>
+                <field name="requested_by_id" widget="many2one_avatar_user"/>
+                <field name="approver_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="valid_until" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'requested'"
+                       decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_credit_override_form" model="ir.ui.view">
+        <field name="name">account.credit.override.form</field>
+        <field name="model">account.credit.override</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="state != 'requested'"
+                            groups="octaverse_credit_control.group_credit_manager"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="state != 'requested'"
+                            groups="octaverse_credit_control.group_credit_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="requested,approved,used"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Request">
+                            <field name="partner_id" readonly="id"/>
+                            <field name="action" readonly="id"/>
+                            <field name="document_ref"/>
+                            <field name="requested_by_id"/>
+                            <field name="request_note" readonly="state != 'requested'"/>
+                        </group>
+                        <group string="Figures at Request">
+                            <field name="amount"/>
+                            <field name="exposure"/>
+                            <field name="credit_limit"/>
+                            <field name="overdue_amount"/>
+                        </group>
+                        <group string="Decision">
+                            <field name="single_use" readonly="state != 'requested'"/>
+                            <field name="valid_until" readonly="state not in ('requested', 'approved')"
+                                   required="not single_use"/>
+                            <field name="approver_id"/>
+                            <field name="approved_on"/>
+                            <field name="decision_note"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Why It Was Blocked">
+                        <field name="reasons" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_credit_override_search" model="ir.ui.view">
+        <field name="name">account.credit.override.search</field>
+        <field name="model">account.credit.override</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="name"/>
+                <filter name="to_approve" string="To Approve" domain="[('state', '=', 'requested')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <separator/>
+                <filter name="my_requests" string="My Requests" domain="[('requested_by_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_credit_override" model="ir.actions.act_window">
+        <field name="name">Credit Overrides</field>
+        <field name="res_model">account.credit.override</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_to_approve': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No override requests</p>
+            <p>Requests appear here when someone asks to go past a credit block.</p>
+        </field>
+    </record>
+</odoo>

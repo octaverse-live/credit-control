@@ -1,0 +1,28 @@
+{
+    "name": "Octaverse Quote Tracking",
+    "summary": "Quote-to-order conversion for Odoo 20: quoted vs direct orders, win rate, lost reasons, "
+    "days to convert, follow-ups and expiry",
+    "version": "20.0.1.0.0",
+    "category": "Sales/Sales",
+    "license": "LGPL-3",
+    "author": "Octaverse",
+    "maintainer": "Octaverse",
+    "website": "https://octaverse.live/knowledge-hub/odoo-quote-conversion-win-rate-lost-reasons",
+    "support": "support@octaverse.live",
+    "depends": ["sale"],
+    "data": [
+        "security/ir.access.csv",
+        "data/quote_lost_reason_data.xml",
+        "data/ir_cron_data.xml",
+        "views/quote_lost_reason_views.xml",
+        "views/sale_order_views.xml",
+        "views/res_config_settings_views.xml",
+        "report/quote_analysis_views.xml",
+        "wizard/quote_lost_views.xml",
+        "views/menus.xml",
+    ],
+    "post_init_hook": "_post_init_backfill",
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

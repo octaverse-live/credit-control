@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_credit_control" model="ir.ui.view">
+        <field name="name">account.move.form.credit.control</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_post'][contains(@invisible, 'display_inactive_currency_warning')]" position="attributes">
+                <attribute name="context">{'validate_analytic': True, 'disable_abnormal_invoice_detection': False, 'credit_control_interactive': True}</attribute>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_waive_interest" type="object" string="Waive Interest"
+                        invisible="not is_interest_invoice or state == 'cancel'"
+                        groups="octaverse_credit_control.group_credit_manager"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_interest_lines" type="object" class="oe_stat_button" icon="percent"
+                        invisible="not interest_charge_count" groups="account.group_account_invoice">
+                    <field name="interest_charge_count" widget="statinfo" string="Interest"/>
+                </button>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="before">
+                <div class="alert alert-info mb-2" role="status" invisible="not is_interest_invoice">
+                    This is a late-payment interest invoice.
+                </div>
+                <div class="alert alert-info mb-2" role="status" invisible="not surcharge_disclosure">
+                    <field name="surcharge_disclosure" nolabel="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//page[@id='other_tab']//field[@name='payment_reference']" position="after">
+                <field name="credit_disputed" invisible="move_type != 'out_invoice'"/>
+                <field name="is_interest_invoice" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_out_invoice_search_credit_control" model="ir.ui.view">
+        <field name="name">account.move.search.credit.control</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='late']" position="after">
+                <filter name="interest_invoices" string="Interest Invoices" domain="[('is_interest_invoice', '=', True)]"/>
+                <filter name="disputed" string="Disputed" domain="[('credit_disputed', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

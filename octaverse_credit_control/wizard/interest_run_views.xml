@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_interest_run_form" model="ir.ui.view">
+        <field name="name">account.interest.run.form</field>
+        <field name="model">account.interest.run</field>
+        <field name="arch" type="xml">
+            <form string="Charge Late Interest">
+                <group>
+                    <group>
+                        <field name="as_of"/>
+                        <field name="post"/>
+                    </group>
+                    <group>
+                        <field name="partner_ids" widget="many2many_tags"/>
+                        <field name="policy_ids" widget="many2many_tags"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </group>
+                <field name="line_ids" invisible="state != 'preview'" readonly="1">
+                    <list>
+                        <field name="partner_id"/>
+                        <field name="source_move_id"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="days"/>
+                        <field name="base_amount"/>
+                        <field name="rate"/>
+                        <field name="interest_amount"/>
+                        <field name="fee_amount"/>
+                        <field name="amount"/>
+                        <field name="currency_id" column_invisible="1"/>
+                    </list>
+                </field>
+                <div invisible="state != 'preview' or line_ids" class="text-muted">
+                    Nothing to charge for these settings.
+                </div>
+                <field name="state" invisible="1"/>
+                <footer>
+                    <button name="action_preview" type="object" string="Preview" class="btn-primary"
+                            invisible="state == 'preview'"/>
+                    <button name="action_preview" type="object" string="Recompute"
+                            invisible="state != 'preview'"/>
+                    <button name="action_create_invoices" type="object" string="Create Interest Invoices"
+                            class="btn-primary" invisible="state != 'preview' or not line_ids"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_interest_run" model="ir.actions.act_window">
+        <field name="name">Charge Late Interest</field>
+        <field name="res_model">account.interest.run</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'dialog_size': 'extra-large'}</field>
+    </record>
+</odoo>
