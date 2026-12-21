@@ -68,7 +68,7 @@ Yes. Mark as Lost asks for a reason (and details when the reason requires them),
 
 ## Installation
 
-1. Clone the repository (`git clone -b 20.0 https://github.com/octaverse-live/sales.git`) and add it to your addons path, or install the
+1. Clone the repository (`git clone -b 20.0 https://github.com/octaverse-live/credit_control.git`) and add it to your addons path, or install the
    module from the [Odoo Apps store](https://apps.odoo.com/apps/modules/20.0/octaverse_quote_tracking).
 2. Restart Odoo, turn on developer mode, then *Apps › Update Apps List*.
 3. Search for **Octaverse Quote Tracking** and click **Activate**.
@@ -81,16 +81,7 @@ odoo-bin -d <database> -i octaverse_quote_tracking --test-tags /octaverse_quote_
 
 18 automated tests, run on Odoo 20 Community and Enterprise.
 
-## More in this repository
 
-- **[Octaverse Credit Control](../octaverse_credit_control/)**: Hard credit limits with approvals, late-payment interest and payment-method surcharges for Odoo 20. Guide: [Credit limits, late fees and card surcharges in Odoo 20](https://octaverse.live/knowledge-hub/odoo-credit-control-late-fees-surcharges).
-
-## Other free Odoo 20 apps by Octaverse
-
-- [Purchasing apps for Odoo 20](https://github.com/octaverse-live/purchase): competitive RFQs with bid comparison, and vendor bills recorded before the goods arrive.
-- [Security and audit apps for Odoo 20](https://github.com/octaverse-live/security): a tamper-evident audit log and a security auditor with 39 checks.
-- [Approvals and payment controls apps for Odoo 20](https://github.com/octaverse-live/approvals): multi-level approval workflows and vendor bank account change control.
-- [Shipping and inventory apps for Odoo 20](https://github.com/octaverse-live/shipping): carrier rate shopping, EasyPost, dual units and offcuts, and multi-warehouse sourcing.
 
 ## Support
 

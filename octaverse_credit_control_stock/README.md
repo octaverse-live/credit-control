@@ -45,7 +45,7 @@ Yes, if a Credit Manager approves an override, the same way as for a blocked sal
 
 ## Installation
 
-1. Clone the repository (`git clone -b 20.0 https://github.com/octaverse-live/sales.git`) and add it to your addons path, or install the
+1. Clone the repository (`git clone -b 20.0 https://github.com/octaverse-live/credit_control.git`) and add it to your addons path, or install the
    module from the [Odoo Apps store](https://apps.odoo.com/apps/modules/20.0/octaverse_credit_control_stock).
 2. Restart Odoo, turn on developer mode, then *Apps › Update Apps List*.
 3. Search for **Octaverse Credit Control: Inventory** and click **Activate**.
@@ -58,17 +58,7 @@ odoo-bin -d <database> -i octaverse_credit_control_stock --test-tags /octaverse_
 
 3 automated tests, run on Odoo 20 Community and Enterprise.
 
-## More in this repository
 
-- **[Octaverse Credit Control](../octaverse_credit_control/)**: Hard credit limits with approvals, late-payment interest and payment-method surcharges for Odoo 20. Guide: [Credit limits, late fees and card surcharges in Odoo 20](https://octaverse.live/knowledge-hub/odoo-credit-control-late-fees-surcharges).
-- **[Octaverse Quote Tracking](../octaverse_quote_tracking/)**: Win rate, lost reasons, days to convert, and quoted versus direct orders for Odoo 20 Sales. Guide: [Quote conversion, win rate and lost reasons in Odoo 20](https://octaverse.live/knowledge-hub/odoo-quote-conversion-win-rate-lost-reasons).
-
-## Other free Odoo 20 apps by Octaverse
-
-- [Purchasing apps for Odoo 20](https://github.com/octaverse-live/purchase): competitive RFQs with bid comparison, and vendor bills recorded before the goods arrive.
-- [Security and audit apps for Odoo 20](https://github.com/octaverse-live/security): a tamper-evident audit log and a security auditor with 39 checks.
-- [Approvals and payment controls apps for Odoo 20](https://github.com/octaverse-live/approvals): multi-level approval workflows and vendor bank account change control.
-- [Shipping and inventory apps for Odoo 20](https://github.com/octaverse-live/shipping): carrier rate shopping, EasyPost, dual units and offcuts, and multi-warehouse sourcing.
 
 ## Support
 

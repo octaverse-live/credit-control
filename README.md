@@ -30,7 +30,7 @@ Quote-to-order conversion for Odoo 20 Sales: which quotations win, which orders 
 
 1. Clone the `20.0` branch and add the repository folder to your `addons_path`:
    ```bash
-   git clone -b 20.0 https://github.com/octaverse-live/sales.git
+   git clone -b 20.0 https://github.com/octaverse-live/credit_control.git
    ```
 2. Restart Odoo, turn on developer mode, then *Apps › Update Apps List*.
 3. Install the apps you want. Each app's README explains the setup.
@@ -41,12 +41,6 @@ Quote-to-order conversion for Odoo 20 Sales: which quotations win, which orders 
 odoo-bin -d <database> -i <module> --test-tags /<module> --stop-after-init
 ```
 
-## Other free Odoo 20 apps by Octaverse
-
-- [Purchasing apps for Odoo 20](https://github.com/octaverse-live/purchase): competitive RFQs with bid comparison, and vendor bills recorded before the goods arrive.
-- [Security and audit apps for Odoo 20](https://github.com/octaverse-live/security): a tamper-evident audit log and a security auditor with 39 checks.
-- [Approvals and payment controls apps for Odoo 20](https://github.com/octaverse-live/approvals): multi-level approval workflows and vendor bank account change control.
-- [Shipping and inventory apps for Odoo 20](https://github.com/octaverse-live/shipping): carrier rate shopping, EasyPost, dual units and offcuts, and multi-warehouse sourcing.
 
 ## Support
 
